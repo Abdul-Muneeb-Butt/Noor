@@ -10,6 +10,15 @@ db.exec(`
     password_hash TEXT NOT NULL,
     created_at    TEXT DEFAULT CURRENT_TIMESTAMP
   );
+
+  CREATE TABLE IF NOT EXISTS bookmarks (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    reader_id  INTEGER NOT NULL REFERENCES readers(id),
+    surah      INTEGER NOT NULL,
+    ayah       INTEGER NOT NULL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (reader_id, surah, ayah)
+  );
 `);
 
 module.exports = db;

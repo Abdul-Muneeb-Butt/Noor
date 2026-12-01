@@ -1,19 +1,25 @@
-import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { getSurah } from '../api.js';
+import { useCallback, useEffect, useState } from 'react';
+import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { getSurah, getBookmarks, addBookmark } from '../api.js';
+import { useAuth } from '../AuthContext.jsx';
 import AudioPlayer from '../components/AudioPlayer.jsx';
 import Verse from '../components/Verse.jsx';
 
 export default function Surah() {
   const { id } = useParams();
   const number = Number(id);
+  const { reader } = useAuth();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
 
   const [lang, setLang] = useState(localStorage.getItem('noor_lang') || 'en');
   const [highlight, setHighlight] = useState(localStorage.getItem('noor_highlight') !== '0');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
-  const [playingAyah, setPlayingAyah] = useState(null); // verse that is playing now
-  const [fraction, setFraction] = useState(0);          // how far that verse has played (0 to 1)
+  const [playingAyah, setPlayingAyah] = useState(null);
+  const [fraction, setFraction] = useState(0);
+  const [marks, setMarks] = useState({}); // { verseNumber: bookmarkId } for this surah
+  const [note, setNote] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -25,12 +31,52 @@ export default function Surah() {
     return () => { cancelled = true; };
   }, [number, lang]);
 
+  // Load my bookmarks for this surah
+  useEffect(() => {
+    setMarks({});
+    if (!reader) return;
+    getBookmarks()
+      .then((list) => {
+        const mine = {};
+        list.filter((b) => b.surah === number).forEach((b) => { mine[b.ayah] = b.id; });
+        setMarks(mine);
+      })
+      .catch(() => {});
+  }, [reader, number]);
+
   // Keep the playing verse in the middle of the screen
   useEffect(() => {
     if (playingAyah) {
       document.getElementById(`v-${playingAyah}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, [playingAyah]);
+
+  // Coming from the Bookmarks page: jump to that verse
+  useEffect(() => {
+    const verse = params.get('verse');
+    if (data && verse) {
+      setTimeout(() => document.getElementById(`v-${verse}`)?.scrollIntoView({ block: 'center' }), 150);
+    }
+  }, [data]);
+
+  // Short message (saved / already bookmarked), hidden after 3 seconds
+  useEffect(() => {
+    if (!note) return;
+    const t = setTimeout(() => setNote(''), 3000);
+    return () => clearTimeout(t);
+  }, [note]);
+
+  // Jobs 17-19: the server decides if the bookmark is saved
+  const bookmark = useCallback(async (ayah) => {
+    if (!reader) { navigate('/login'); return; }
+    try {
+      const saved = await addBookmark(number, ayah);
+      setMarks((m) => ({ ...m, [ayah]: saved.id }));
+      setNote('Bookmark saved.');
+    } catch (e) {
+      setNote(e.message);
+    }
+  }, [reader, number, navigate]);
 
   function changeLang(value) {
     setLang(value);
@@ -68,6 +114,8 @@ export default function Surah() {
         </label>
       </div>
 
+      {note && <div className="toast">{note}</div>}
+
       {showBismillah && <p className="arabic bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>}
 
       {arabic.map((a, i) => (
@@ -80,6 +128,8 @@ export default function Surah() {
           playing={playingAyah === a.numberInSurah}
           fraction={playingAyah === a.numberInSurah ? fraction : null}
           highlight={highlight}
+          bookmarked={Boolean(marks[a.numberInSurah])}
+          onBookmark={bookmark}
         />
       ))}
     </>

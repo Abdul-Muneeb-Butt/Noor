@@ -70,3 +70,13 @@ h1 { color: var(--primary); margin: 0.5rem 0; }
 .word.read { color: var(--primary); }
 .word.active { color: var(--gold); background: rgba(201, 162, 39, 0.22);
   text-shadow: 0 0 10px rgba(201, 162, 39, 0.8); }
+
+/* Login + bookmarks */
+.auth-card { max-width: 420px; margin: 2rem auto; }
+.verse-top { display: flex; justify-content: space-between; align-items: center; }
+.bm-btn { background: transparent; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+.bm-btn.on { color: var(--gold); }
+.lang-switch-btn { padding: 0.3rem 0.8rem; border: 1px solid #b91c1c; background: transparent;
+  color: #b91c1c; border-radius: 8px; cursor: pointer; }
+.toast { position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); background: var(--primary);
+  color: #fff; padding: 0.6rem 1.2rem; border-radius: 10px; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }

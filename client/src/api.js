@@ -32,3 +32,26 @@ export async function getAudio(number, reciter) {
   const json = await res.json();
   return json.data.ayahs; // [{ numberInSurah, audio }]
 }
+
+// ---------- Talking to YOUR server (port 5000) ----------
+const SERVER = 'http://localhost:5000/api';
+
+export async function request(path, { method = 'GET', body } = {}) {
+  const token = localStorage.getItem('noor_token');
+  const res = await fetch(`${SERVER}${path}`, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+  return data;
+}
+
+export const getBookmarks = () => request('/bookmarks').then((d) => d.bookmarks);
+export const addBookmark = (surah, ayah) =>
+  request('/bookmarks', { method: 'POST', body: { surah, ayah } }).then((d) => d.bookmark);
+export const deleteBookmark = (id) => request(`/bookmarks/${id}`, { method: 'DELETE' });
