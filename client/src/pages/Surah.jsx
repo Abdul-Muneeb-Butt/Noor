@@ -2,25 +2,18 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getSurah } from '../api.js';
 import AudioPlayer from '../components/AudioPlayer.jsx';
-
-// Some surah texts start verse 1 with the Bismillah. Remove it so it shows once on top.
-const stripDiacritics = (s) => s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
-function arabicText(ayah, surahNumber) {
-  const isFirst = ayah.numberInSurah === 1;
-  if (isFirst && surahNumber !== 1 && surahNumber !== 9 && stripDiacritics(ayah.text).startsWith('بسم')) {
-    return ayah.text.split(' ').slice(4).join(' '); // Bismillah = 4 words
-  }
-  return ayah.text;
-}
+import Verse from '../components/Verse.jsx';
 
 export default function Surah() {
   const { id } = useParams();
   const number = Number(id);
 
   const [lang, setLang] = useState(localStorage.getItem('noor_lang') || 'en');
+  const [highlight, setHighlight] = useState(localStorage.getItem('noor_highlight') !== '0');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
-  const [playingAyah, setPlayingAyah] = useState(null); // verse number that is playing now
+  const [playingAyah, setPlayingAyah] = useState(null); // verse that is playing now
+  const [fraction, setFraction] = useState(0);          // how far that verse has played (0 to 1)
 
   useEffect(() => {
     let cancelled = false;
@@ -44,6 +37,11 @@ export default function Surah() {
     localStorage.setItem('noor_lang', value);
   }
 
+  function changeHighlight(on) {
+    setHighlight(on);
+    localStorage.setItem('noor_highlight', on ? '1' : '0');
+  }
+
   if (error) return <p className="error">{error}</p>;
   if (!data) return <p>Loading...</p>;
 
@@ -62,21 +60,27 @@ export default function Surah() {
           <button className={lang === 'ur' ? 'active' : ''} onClick={() => changeLang('ur')}>اردو</button>
         </div>
 
-        <AudioPlayer surahNumber={number} onVerseChange={setPlayingAyah} />
+        <AudioPlayer surahNumber={number} onVerseChange={setPlayingAyah} onProgress={setFraction} />
+
+        <label className="muted">
+          <input type="checkbox" checked={highlight} onChange={(e) => changeHighlight(e.target.checked)} />{' '}
+          Highlight the word being recited
+        </label>
       </div>
 
       {showBismillah && <p className="arabic bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>}
 
       {arabic.map((a, i) => (
-        <div
+        <Verse
           key={a.number}
-          id={`v-${a.numberInSurah}`}
-          className={`card verse ${playingAyah === a.numberInSurah ? 'playing' : ''}`}
-        >
-          <span className="num">{a.numberInSurah}</span>
-          <p className="arabic">{arabicText(a, number)}</p>
-          <p className={lang === 'ur' ? 'translation urdu' : 'translation'}>{translation[i].text}</p>
-        </div>
+          ayah={a}
+          surahNumber={number}
+          translation={translation[i].text}
+          lang={lang}
+          playing={playingAyah === a.numberInSurah}
+          fraction={playingAyah === a.numberInSurah ? fraction : null}
+          highlight={highlight}
+        />
       ))}
     </>
   );

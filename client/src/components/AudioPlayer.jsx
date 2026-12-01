@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getAudio, RECITERS } from '../api.js';
 
-export default function AudioPlayer({ surahNumber, onVerseChange }) {
-  // Job 12: the chosen reciter is remembered after the page is closed
+export default function AudioPlayer({ surahNumber, onVerseChange, onProgress }) {
   const [reciter, setReciter] = useState(localStorage.getItem('noor_reciter') || RECITERS[0].id);
   const [verses, setVerses] = useState([]);
   const [index, setIndex] = useState(0);
@@ -10,6 +9,7 @@ export default function AudioPlayer({ surahNumber, onVerseChange }) {
   const [error, setError] = useState('');
   const audioRef = useRef(null);
   const startedRef = useRef(false);
+  const lastRef = useRef(0);
 
   // Load the verse audio list when the surah or the reciter changes
   useEffect(() => {
@@ -29,14 +29,35 @@ export default function AudioPlayer({ surahNumber, onVerseChange }) {
     };
   }, [surahNumber, reciter]);
 
+  // Word highlight: while playing, read how far the verse audio has played (many times per second)
+  useEffect(() => {
+    if (!playing) return;
+    let raf;
+    const tick = () => {
+      const el = audioRef.current;
+      if (el && el.duration) {
+        const f = el.currentTime / el.duration;
+        if (Math.abs(f - lastRef.current) >= 0.02) { // only update when it moved 2% (keeps the page fast)
+          lastRef.current = f;
+          onProgress(f);
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
+
   function playVerse(i) {
     const el = audioRef.current;
     setIndex(i);
     el.src = verses[i].audio;
     el.play().catch(() => setError('Could not play the audio.'));
     startedRef.current = true;
+    lastRef.current = 0;
+    onProgress(0);
     setPlaying(true);
-    onVerseChange(verses[i].numberInSurah); // job 11: the page marks the playing verse
+    onVerseChange(verses[i].numberInSurah);
   }
 
   function toggle() {
@@ -52,7 +73,6 @@ export default function AudioPlayer({ surahNumber, onVerseChange }) {
     }
   }
 
-  // Job 11: when a verse ends, play the next one. After the last verse, stop.
   function handleEnded() {
     if (index + 1 < verses.length) {
       playVerse(index + 1);

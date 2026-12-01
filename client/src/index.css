@@ -64,3 +64,9 @@ h1 { color: var(--primary); margin: 0.5rem 0; }
 .player select { padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border);
   background: var(--card); color: var(--text); }
 .verse.playing { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+
+/* Word highlight while reciting */
+.word { transition: color 0.15s, background 0.15s; border-radius: 6px; padding: 0 2px; }
+.word.read { color: var(--primary); }
+.word.active { color: var(--gold); background: rgba(201, 162, 39, 0.22);
+  text-shadow: 0 0 10px rgba(201, 162, 39, 0.8); }
