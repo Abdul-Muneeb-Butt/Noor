@@ -4,7 +4,9 @@ import Surah from './pages/Surah.jsx';
 import Login from './pages/Login.jsx';
 import Bookmarks from './pages/Bookmarks.jsx';
 import { useAuth } from './AuthContext.jsx';
-
+import Hadith from "./pages/Hadith";
+import HadithBook from "./pages/HadithBook";
+import HadithChapter from "./pages/HadithChapter";
 export default function App() {
   const { reader, logout } = useAuth();
 
@@ -20,6 +22,7 @@ export default function App() {
           ) : (
             <Link to="/login">Sign in</Link>
           )}
+          <Link to="/hadith">Hadith</Link>
         </nav>
       </header>
       <main className="container">
@@ -28,6 +31,9 @@ export default function App() {
           <Route path="/surah/:id" element={<Surah />} />
           <Route path="/login" element={<Login />} />
           <Route path="/bookmarks" element={<Bookmarks />} />
+          <Route path="/hadith" element={<Hadith />} />
+          <Route path="/hadith/:bookId"element={<HadithBook />}/>
+          <Route path="/hadith/:bookId/:chapterId" element={<HadithChapter />}/>
         </Routes>
       </main>
     </>

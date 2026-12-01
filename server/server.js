@@ -5,7 +5,7 @@ const { router: authRouter, requireAuth } = require('./routes/auth');
 const bookmarksRouter = require('./routes/bookmarks');
 
 const app = express();
-app.use(cors({ origin: 'http://localhost:5173' })); // Vite's default address
+app.use(cors({ origin: [/^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/] }));
 app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));

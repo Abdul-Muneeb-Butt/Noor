@@ -12,7 +12,6 @@ function makeToken(reader) {
   });
 }
 
-// Middleware: other routes use this to know who the reader is
 function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
@@ -25,18 +24,17 @@ function requireAuth(req, res, next) {
   }
 }
 
-// Jobs 1-4: sign up
 router.post('/signup', (req, res) => {
   const email = (req.body.email || '').trim().toLowerCase();
   const password = req.body.password || '';
 
-  if (!email) return res.status(400).json({ error: 'Email is required.' });            // job 2
+  if (!email) return res.status(400).json({ error: 'Email is required.' });
   if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Email is not valid.' });
   if (password.length < 8)
-    return res.status(400).json({ error: 'Password must be at least 8 characters.' }); // job 4
+    return res.status(400).json({ error: 'Password must be at least 8 characters.' });
 
   const exists = db.prepare('SELECT id FROM readers WHERE email = ?').get(email);
-  if (exists) return res.status(409).json({ error: 'This email is already used.' });    // job 3
+  if (exists) return res.status(409).json({ error: 'This email is already used.' });
 
   const hash = bcrypt.hashSync(password, 10);
   const info = db
@@ -44,10 +42,9 @@ router.post('/signup', (req, res) => {
     .run(email, hash);
 
   const reader = { id: info.lastInsertRowid, email };
-  res.status(201).json({ token: makeToken(reader), reader });                           // job 1
+  res.status(201).json({ token: makeToken(reader), reader });
 });
 
-// Job 1: sign in
 router.post('/login', (req, res) => {
   const email = (req.body.email || '').trim().toLowerCase();
   const password = req.body.password || '';
@@ -60,7 +57,6 @@ router.post('/login', (req, res) => {
   res.json({ token: makeToken(reader), reader });
 });
 
-// Who am I? (used by the React app to check the session)
 router.get('/me', requireAuth, (req, res) => {
   res.json({ reader: req.reader });
 });

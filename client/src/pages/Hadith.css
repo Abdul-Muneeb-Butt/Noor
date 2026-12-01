@@ -1,0 +1,412 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu&display=swap');
+
+.hadith-page {
+  padding: 20px 0 40px;
+  color: #26332f;
+}
+
+.hadith-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.hadith-header h1 {
+  color: #079b76;
+  font-size: 28px;
+}
+
+.hadith-header p {
+  color: #888;
+}
+
+.hadith-search {
+  background: #f0f1f0;
+  border-radius: 30px;
+  padding: 12px 18px;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.hadith-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 15px;
+}
+
+.hadith-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px 20px;
+}
+
+.hadith-book {
+  text-decoration: none;
+  text-align: center;
+  color: #555;
+}
+
+.book-cover {
+  width: 135px;
+  height: 185px;
+  margin: auto;
+  padding: 8px;
+  border-radius: 5px;
+  box-shadow: 0 3px 10px #0004;
+  transition: transform .2s;
+}
+
+.hadith-book:hover .book-cover {
+  transform: translateY(-5px);
+}
+
+.book-decoration {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ffffff75;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px;
+}
+
+.cover-blue {
+  background: linear-gradient(135deg, #001b50, #0756a0, #001b50);
+  color: #f7d65d;
+}
+
+.cover-brown {
+  background: linear-gradient(135deg, #4c2c0c, #c39a48, #4c2c0c);
+  color: #fff1bc;
+}
+
+.cover-gold {
+  background: linear-gradient(135deg, #c58a18, #ffe5a2, #c58a18);
+  color: #70400a;
+}
+
+.cover-black {
+  background: linear-gradient(135deg, #090909, #454035, #090909);
+  color: #e9d69c;
+}
+
+.cover-green {
+  background: linear-gradient(135deg, #03451b, #12833a, #03451b);
+  color: #f7d65d;
+}
+
+.cover-red {
+  background: linear-gradient(135deg, #620707, #a91313, #620707);
+  color: #f7d65d;
+}
+
+.book-bismillah {
+  font-family: Amiri, serif;
+  font-size: 14px;
+}
+
+.book-decoration h2 {
+  font-family: Amiri, serif;
+  font-size: 20px;
+  text-align: center;
+  border: 1px solid currentColor;
+  border-radius: 45%;
+  padding: 10px 3px;
+  width: 100%;
+}
+
+.book-line {
+  height: 1px;
+  width: 65%;
+  background: currentColor;
+}
+
+.book-english {
+  font-size: 9px;
+  text-align: center;
+}
+
+.hadith-book h3 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 10px 0 3px;
+}
+
+.urdu-name {
+  font-family: "Noto Nastaliq Urdu", serif;
+  direction: rtl;
+  font-size: 15px;
+  color: #806d4c;
+}
+
+.back-link {
+  display: inline-block;
+  color: #079b76;
+  margin-bottom: 15px;
+  text-decoration: none;
+}
+
+.book-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  border-radius: 12px;
+  color: white;
+  min-height: 170px;
+}
+
+.banner-blue { background: linear-gradient(120deg, #092b5b, #3676b3); }
+.banner-brown { background: linear-gradient(120deg, #49300f, #a27c40); }
+.banner-gold { background: linear-gradient(120deg, #987019, #d9b65b); }
+.banner-black { background: linear-gradient(120deg, #171717, #4a4437); }
+.banner-green { background: linear-gradient(120deg, #064421, #14713c); }
+.banner-red { background: linear-gradient(120deg, #580707, #a32323); }
+
+.small-cover {
+  width: 90px;
+  height: 125px;
+  flex-shrink: 0;
+}
+
+.book-banner h2 {
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+
+.banner-urdu {
+  font-family: "Noto Nastaliq Urdu", serif;
+  font-size: 19px;
+  margin: 5px 0;
+}
+
+.chapter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 65px;
+  border-bottom: 1px solid #eee;
+  margin: 20px 0;
+}
+
+.chapter-tabs button {
+  padding: 12px 8px;
+  background: transparent;
+  border: none;
+  color: #777;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.chapter-tabs .selected-tab {
+  color: #079b76;
+  border-bottom: 3px solid #079b76;
+  font-weight: 600;
+}
+
+.chapter-search {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline-color: #079b76;
+  margin-bottom: 15px;
+}
+
+.chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 58px;
+  border-bottom: 1px solid #eee;
+  text-decoration: none;
+  color: #333;
+  padding: 10px 5px;
+}
+
+.chapter-item:hover {
+  background: #effaf6;
+}
+
+.chapter-number {
+  width: 25px;
+  color: #555;
+}
+
+.chapter-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chapter-name strong {
+  font-weight: 500;
+}
+
+.chapter-arrow {
+  font-size: 23px;
+  color: #999;
+}
+
+.reader-page {
+  max-width: 850px;
+  margin: auto;
+}
+
+.reader-heading {
+  text-align: center;
+  margin: 20px 0;
+  padding: 15px;
+}
+
+.reader-heading h2 {
+  color: #806529;
+}
+
+.hadith-card {
+  background: #fffdf6;
+  border: 1px solid #eee3ca;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px #00000008;
+}
+
+.hadith-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #806529;
+  font-weight: 600;
+}
+
+.bookmark-button {
+  border: none;
+  background: transparent;
+  color: #9c8754;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.bookmark-button.saved {
+  color: #c49a28;
+}
+
+.arabic-hadith {
+  font-family: Amiri, serif;
+  font-size: 27px;
+  line-height: 2.2;
+  color: #40351e;
+  text-align: right;
+  margin: 20px 0;
+}
+
+.hadith-divider {
+  border-top: 1px solid #eee4d0;
+  margin: 15px 0;
+}
+
+.urdu-hadith {
+  font-family: "Noto Nastaliq Urdu", serif;
+  font-size: 19px;
+  line-height: 2.6;
+  text-align: right;
+  color: #473d2d;
+  margin: 15px 0;
+}
+
+.hadith-reference {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee4d0;
+  padding-top: 12px;
+  color: #887c61;
+  font-size: 12px;
+}
+
+.hadith-reference button {
+  border: 1px solid #cdbb89;
+  border-radius: 5px;
+  background: transparent;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.last-hadith {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.loading, .no-results {
+  text-align: center;
+  color: #888;
+  padding: 25px;
+}
+
+.error-message {
+  padding: 15px;
+  background: #fff0ef;
+  color: #b42318;
+  border-radius: 8px;
+}
+
+.error-message button {
+  display: block;
+  margin-top: 10px;
+  padding: 7px 15px;
+  cursor: pointer;
+}
+
+.source-note {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #888;
+  line-height: 1.7;
+}
+
+.source-note a {
+  color: #079b76;
+}
+
+@media (max-width: 650px) {
+  .hadith-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 10px;
+  }
+
+  .book-cover {
+    width: 112px;
+    height: 158px;
+  }
+
+  .book-banner {
+    min-height: 145px;
+    padding: 13px;
+    gap: 12px;
+  }
+
+  .small-cover {
+    width: 75px;
+    height: 108px;
+  }
+
+  .book-banner h2 {
+    font-size: 16px;
+  }
+
+  .arabic-hadith {
+    font-size: 23px;
+  }
+
+  .urdu-hadith {
+    font-size: 17px;
+  }
+}
